@@ -1,0 +1,19 @@
+{
+  "dataset_name": "",
+  "source_url": "",
+  "source_version": "",
+  "source_dataset_citation": "",
+  "publication_citation": "",
+  "downloaded_utc": "",
+  "terms_url": "",
+  "redistribution_allowed": false,
+  "brain_region": "",
+  "matrix_X_semantics": "UNVERIFIED",
+  "counts_layer_source": "UNVERIFIED",
+  "sampling_strategy": "",
+  "random_seed": 42,
+  "selected_nuclei": null,
+  "unique_donors": null,
+  "output_sha256": "",
+  "notes": ""
+}
