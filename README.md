@@ -1,6 +1,8 @@
-# NeuroCell AI 🧠
+# NeuroCell AI
 
-**From human brain single-nucleus transcriptomics to reproducible neuroscience.**
+An interactive Python workshop on brain single-nucleus transcriptomics. Explore a gene across annotated cell types, compare the number of nuclei with the number of donors, and inspect how the software keeps samples separate.
+
+**Python 3.11–3.12 · AnnData · Streamlit · Plotly**
 
 > **Status: technical starter, v0.1. Not yet an analysis of SEA-AD.**
 > No SEA-AD subset or research findings are included. Optional demo data are **synthetic** and must never be used to make scientific claims.
@@ -11,6 +13,16 @@ How can single-nucleus gene-expression measurements help us describe human brain
 
 This project is an open-source educational workshop and interactive exploratory analysis application. It is **not a clinical or diagnostic tool**. Association does not establish causality.
 
+## Explore the project
+
+| Goal | Start here |
+| --- | --- |
+| Try the demo without research data | [Synthetic walkthrough](#synthetic-walkthrough) |
+| Review the input assumptions | [Data contract](docs/data_contract.md) and [provenance template](data/provenance.template.json) |
+| Follow the code | [Explorer](app/streamlit_app.py) → [validation](src/neurocell_ai/data.py) → [summaries](src/neurocell_ai/analysis.py) |
+| Check the implementation | [Core tests](tests/test_science.py) and [regression tests](tests/test_regressions.py) |
+| Teach the workshop | [Instructor guide](docs/workshop_guide.md) and [notebook](notebooks/01_neurocell_ai_workshop.ipynb) |
+
 ## Scientific context and sources
 
 - [SEA-AD official data and download policy](https://brain-map.org/consortia/sea-ad/our-data)
@@ -20,7 +32,9 @@ This project is an open-source educational workshop and interactive exploratory 
 
 **Source distinction:** open processed datasets are not the same as controlled-access raw sequencing reads. Check each dataset's version and terms before downloading or redistributing a subset. Cite the primary publication **and** the exact dataset release.
 
-## Quick start (macOS / Linux / Colab compatible)
+## Quick start on macOS or Linux
+
+Run from the repository root with micromamba initialized in your shell.
 
 ```bash
 micromamba create -n neurocell-ai python=3.11 -c conda-forge -y
@@ -35,14 +49,16 @@ With an approved, prepared real SEA-AD workshop file at `data/seaad_workshop_sub
 streamlit run app/streamlit_app.py
 ```
 
-### Smoke-test the app WITHOUT source research data
+### Synthetic walkthrough
 
 ```bash
 python scripts/make_synthetic_fixture.py --output data/SYNTHETIC_demo.h5ad
 streamlit run app/streamlit_app.py
 ```
 
-The application will say **SYNTHETIC** when that input is selected. Demo output must never be reported as a research result.
+Choose **SYNTHETIC** in the dataset selector. Check for the warning before exploring the plots. The [generator](scripts/make_synthetic_fixture.py) defines 120 simulated nuclei, 12 genes and 4 simulated donors. These are fixture dimensions, not study findings.
+
+For a useful software check, inspect the composition table. Each of the six simulated cell types should have 20 nuclei from four donors. Changing the gene selector should update the expression plot without changing those totals. Demo output must never be reported as a research result.
 
 ## Reproducible data preparation
 
